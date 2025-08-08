@@ -1,0 +1,599 @@
+/* src/LearnerDashboard.css */
+.learner-dashboard {
+    background-color: #f4f7f6;
+    min-height: 100vh;
+    font-family: sans-serif;
+}
+
+.learner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #343a40;
+    color: white;
+}
+
+.logo { 
+    font-size: 1.8rem; 
+    font-weight: bold; 
+}
+
+.header-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 1.5rem; 
+}
+
+.notification-bell { 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+}
+
+.profile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: #495057;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.profile-summary { 
+    display: flex; 
+    flex-direction: column; 
+    text-align: right; 
+}
+
+.user-name { 
+    font-weight: bold; 
+}
+
+.user-dept { 
+    font-size: 0.8rem; 
+    color: #ced4da; 
+}
+
+.profile-avatar { 
+    width: 40px; 
+    height: 40px; 
+    background-color: #adb5bd; 
+    border-radius: 50%; 
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 1rem;
+    width: 250px;
+    z-index: 100;
+    color: #333;
+}
+
+.profile-dropdown p { 
+    margin: 0 0 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+}
+.profile-dropdown p:last-of-type {
+    border-bottom: none;
+}
+
+.dropdown-button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    background-color: #f8f9fa;
+    color: #333;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    text-align: left;
+    font-weight: 500;
+}
+
+.dropdown-button.logout { 
+    background-color: #dc3545; 
+    color: white; 
+}
+
+.dropdown-button:hover { 
+    background-color: #e9ecef; 
+}
+
+.learner-main { 
+    padding: 2rem; 
+}
+
+/* --- TAB NAVIGATION STYLES --- */
+.dashboard-nav {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid #dee2e6;
+    margin-bottom: 2rem;
+}
+
+.dashboard-nav button {
+    padding: 1rem 1.5rem;
+    border: none;
+    background: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #6c757d;
+    border-bottom: 3px solid transparent;
+    transform: translateY(2px);
+}
+
+.dashboard-nav button.active {
+    border-bottom-color: #007bff;
+    color: #007bff;
+}
+
+/* --- SHARED CONTAINER STYLES --- */
+.skill-profile-card, .resource-library-container, .assessment-prompt-card {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.skill-profile-card h2, .resource-library-container h2 {
+    margin-top: 0;
+    border-bottom: 2px solid #6c757d;
+    padding-bottom: 0.5rem;
+}
+
+/* --- MY LEARNING TAB STYLES --- */
+.modules-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.module-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.status-checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: transparent;
+}
+.status-checkbox.completed {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+.module-body {
+    flex-grow: 1;
+}
+.module-body h4 {
+    margin: 0 0 1rem 0;
+}
+.open-button {
+    padding: 0.75rem;
+    border: none;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+.progress-section {
+    margin-top: 2rem;
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.overall-progress-bar-container {
+    width: 100%;
+    height: 30px;
+    background-color: #e9ecef;
+    border-radius: 15px;
+    margin-bottom: 0.5rem;
+}
+.overall-progress-bar {
+    height: 100%;
+    background-color: #343a40;
+    border-radius: 15px;
+    transition: width 0.5s ease-in-out;
+}
+
+/* --- MY SKILLS STYLES --- */
+.skill-accordion-item {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+.skill-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    font-size: 1.2rem;
+}
+.skill-summary:hover {
+    background-color: #e9ecef;
+}
+.skill-summary h3 {
+    margin: 0;
+}
+.skill-details {
+    padding: 1.5rem;
+}
+.topic-list {
+    list-style: none;
+    padding: 0;
+}
+.topic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+    border-left: 5px solid;
+}
+.topic-item.mastered {
+    background-color: #eafaf1;
+    border-color: #2ecc71;
+}
+.topic-item.needs-improvement {
+    background-color: #fbeee6;
+    border-color: #e74c3c;
+}
+.topic-item.untested {
+    background-color: #f4f6f7;
+    border-color: #95a5a6;
+}
+.topic-name {
+    font-weight: 500;
+}
+.topic-proficiency {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* --- RESOURCE LIBRARY STYLES --- */
+.course-library-item {
+    background-color: #fff;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+.course-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    cursor: pointer;
+    background-color: #f8f9fa;
+}
+.course-summary:hover {
+    background-color: #e9ecef;
+}
+.course-summary h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+.course-resources {
+    padding: 1.5rem;
+}
+.resource-module {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+.resource-module:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+.resource-module h4 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+}
+.resource-module p {
+    margin: 0 0 0.5rem 0;
+}
+.resource-module ul {
+    margin-top: 0.5rem;
+    padding-left: 20px;
+}
+
+/* --- TASK DETAIL & ASSESSMENT PAGE STYLES --- */
+.back-button-learner {
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.task-detail-card, .assessment-container {
+    background-color: #fff;
+    padding: 2rem 3rem;
+    border-radius: 8px;
+}
+
+.task-detail-card h1 {
+    margin-top: 0;
+    font-size: 2.5rem;
+}
+
+.task-content {
+    margin: 2rem 0;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    min-height: 200px;
+}
+
+.complete-button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.completion-message {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #28a745;
+    padding: 1rem;
+    background-color: #e9f7ef;
+    border-radius: 5px;
+}
+
+.start-assessment-button {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.start-assessment-button:hover {
+    background-color: #0056b3;
+}
+
+.question-card {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e9ecef;
+}
+.question-card:last-of-type {
+    border-bottom: none;
+    margin-bottom: 1.5rem;
+}
+
+.question-card h4 {
+    font-size: 1.1rem;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.question-card p {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #212529;
+    margin-top: 0;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-size: 1rem;
+}
+
+.option-label:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+.option-label input[type="radio"] {
+    appearance: none;
+    background-color: #fff;
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    width: 1.15em;
+    height: 1.15em;
+    border: 0.15em solid currentColor;
+    border-radius: 50%;
+    transform: translateY(-0.075em);
+    display: grid;
+    place-content: center;
+}
+
+.option-label input[type="radio"]::before {
+    content: "";
+    width: 0.65em;
+    height: 0.65em;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1em 1em #007bff;
+}
+
+.option-label input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+.option-label:has(input:checked) {
+    background-color: #e7f1ff;
+    border-color: #007bff;
+    font-weight: 500;
+}
+
+.results-summary {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.option-review {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid #dee2e6;
+    font-weight: 500;
+}
+
+.option-review.correct {
+    border-color: #28a745;
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.option-review.incorrect {
+    border-color: #dc3545;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.option-review span {
+    font-weight: bold;
+    margin-left: 0.5rem;
+}
+
+.results-summary {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.result-notification {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.result-notification.pass {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.result-notification.fail {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.notification-bell {
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: relative; /* Needed for the badge positioning */
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: #dc3545;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 150%;
+    right: 0;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 350px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 100;
+    color: #333;
+}
+
+.notification-item {
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item.unread {
+    background-color: #e7f1ff;
+}
+
+.notification-item p {
+    margin: 0 0 0.5rem 0;
+}
+
+.notification-time {
+    font-size: 0.5rem;
+    color: #6c757d;
+}
